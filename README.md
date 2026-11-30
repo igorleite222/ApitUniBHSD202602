@@ -1,4 +1,7 @@
 # EduPresença — Sistema de Gestão Acadêmica
+## Integrante
+
+- Igor Leite
 
 ## Sobre o projeto
 
@@ -138,3 +141,19 @@ Ao longo das atividades, trabalhei com criação de APIs, banco de dados, organi
 Além de desenvolver as funcionalidades, também pude entender melhor como as diferentes partes de uma aplicação se comunicam e como acompanhar seu funcionamento.
 
 O EduPresença reúne esse aprendizado em um projeto que foi sendo desenvolvido e aprimorado ao longo das atividades da disciplina.
+## Integração entre Frontend e Backend
+
+O frontend foi desenvolvido com HTML, CSS e JavaScript e se comunica diretamente com a API criada em FastAPI por meio de requisições HTTP utilizando `fetch()`.
+
+As operações permitem cadastrar, listar, editar e excluir registros. Os dados são processados pelo backend e armazenados no banco de dados SQLite.
+## Códigos de Status HTTP
+
+A API utiliza códigos HTTP para indicar o resultado das operações:
+
+| Código | Significado | Quando ocorre |
+|---|---|---|
+| 200 | OK | Consulta, edição ou exclusão realizada com sucesso |
+| 201 | Created | Registro cadastrado com sucesso |
+| 400 | Bad Request | Dados inválidos ou título vazio |
+| 404 | Not Found | Registro não encontrado |
+| 500 | Internal Server Error | Erro interno durante o processamento |
