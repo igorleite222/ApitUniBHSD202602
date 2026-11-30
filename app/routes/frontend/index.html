@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPresença | Gestão Acadêmica</title>
+
+    <style>
+        .elementos-academicos {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.icone-fundo {
+    position: absolute;
+    font-size: 48px;
+    opacity: 0.12;
+}
+
+.icone-1 { top: 15%; left: 5%; }
+.icone-2 { top: 35%; right: 7%; }
+.icone-3 { top: 65%; left: 10%; }
+.icone-4 { top: 80%; right: 12%; }
+.icone-5 { top: 50%; left: 48%; }
+.icone-6 { top: 10%; right: 30%; }
+
+header,
+main {
+    position: relative;
+    z-index: 1;
+}
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102b4e;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .icone {
+            background: #244b78;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #cbd9e8;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .boas-vindas {
+            margin-bottom: 25px;
+        }
+
+        .boas-vindas h2 {
+            color: #16365c;
+            margin-bottom: 8px;
+        }
+
+        .boas-vindas p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .conteudo {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .painel {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px rgba(15, 40, 70, 0.04);
+        }
+
+        .painel h3 {
+            color: #16365c;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 14px 0 7px;
+            color: #334155;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px #dbeafe;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .campo-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 17px 0;
+            font-size: 14px;
+        }
+
+        .campo-status input {
+            accent-color: #2563eb;
+        }
+
+        button {
+            border: 0;
+            border-radius: 7px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.88;
+        }
+
+        .principal {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+        }
+
+        .secundario {
+            width: 100%;
+            background: #e2e8f0;
+            color: #334155;
+            margin-top: 9px;
+        }
+
+        .registro {
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 17px;
+            margin-bottom: 13px;
+            background: #fff;
+        }
+
+        .registro strong {
+            color: #16365c;
+            font-size: 16px;
+        }
+
+        .registro p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 9px 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 3px 0 12px;
+        }
+
+        .status.inativo {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 9px;
+        }
+
+        .editar {
+            background: #e0edff;
+            color: #1d4ed8;
+            flex: 1;
+        }
+
+        .excluir {
+            background: #fee2e2;
+            color: #b91c1c;
+            flex: 1;
+        }
+
+        #mensagem {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .vazio {
+            color: #64748b;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .conteudo {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            main {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="elementos-academicos" aria-hidden="true">
+    <span class="icone-fundo icone-1">🎓</span>
+    <span class="icone-fundo icone-2">📚</span>
+    <span class="icone-fundo icone-3">📖</span>
+    <span class="icone-fundo icone-4">🗓️</span>
+    <span class="icone-fundo icone-5">✏️</span>
+    <span class="icone-fundo icone-6">📘</span>
+</div>
+    <header>
+        <div class="icone">🎓</div>
+        <div>
+            <h1>EduPresença</h1>
+            <p>Sistema de Gestão Acadêmica</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="boas-vindas">
+            <h2>Painel de Controle</h2>
+            <p>Organização e gerenciamento de informações acadêmicas.</p>
+        </section>
+
+        <div class="conteudo">
+
+            <section class="painel">
+                <h3>Cadastro de Registros</h3>
+
+                <form id="formulario">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo"
+                        placeholder="Digite o título" required>
+
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao"
+                        placeholder="Digite uma descrição"></textarea>
+
+                    <label class="campo-status">
+                        <input type="checkbox" id="ativo" checked>
+                        Registro ativo
+                    </label>
+
+                    <button type="submit" id="salvar" class="principal">
+                        Cadastrar registro
+                    <button type="button" id="cancelar"
+    onclick="cancelarEdicao()" class="secundario"
+    style="display: none;">
+    Cancelar edição
+</button>
+                </form>
+
+                <div id="mensagem"></div>
+            </section>
+
+            <section class="painel">
+                <h3>Registros Cadastrados</h3>
+                <div id="lista">
+                    <p class="vazio">Carregando registros...</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        EduPresença | Sistema de Gestão Acadêmica
+    </footer>
+
+    <script>
+        const API = "/registros";
+        let idEdicao = null;
+
+        async function carregarRegistros() {
+            const lista = document.getElementById("lista");
+
+            try {
+                const resposta = await fetch(API);
+
+                if (!resposta.ok) {
+                    throw new Error("Não foi possível carregar os registros.");
+                }
+
+                const registros = await resposta.json();
+                lista.innerHTML = "";
+
+                if (registros.length === 0) {
+                    lista.innerHTML =
+                        '<p class="vazio">Nenhum registro cadastrado.</p>';
+                    return;
+                }
+
+                registros.forEach(registro => {
+                    const item = document.createElement("div");
+                    item.className = "registro";
+
+                    const titulo = document.createElement("strong");
+                    titulo.textContent = registro.titulo;
+
+                    const descricao = document.createElement("p");
+                    descricao.textContent =
+                        registro.descricao || "Sem descrição";
+
+                    const status = document.createElement("span");
+                    status.className = registro.ativo
+                        ? "status"
+                        : "status inativo";
+                    status.textContent =
+                        registro.ativo ? "Ativo" : "Inativo";
+
+                    const acoes = document.createElement("div");
+                    acoes.className = "acoes";
+
+                    const editar = document.createElement("button");
+                    editar.textContent = "Editar";
+                    editar.className = "editar";
+                    editar.onclick = () => editarRegistro(registro);
+
+                    const excluir = document.createElement("button");
+                    excluir.textContent = "Excluir";
+                    excluir.className = "excluir";
+                    excluir.onclick = () => excluirRegistro(registro.id);
+
+                    acoes.append(editar, excluir);
+                    item.append(titulo, descricao, status, acoes);
+                    lista.appendChild(item);
+                });
+
+            } catch (erro) {
+                mostrarMensagem(erro.message, true);
+            }
+        }
+
+        document.getElementById("formulario").addEventListener(
+            "submit", async function(evento) {
+                evento.preventDefault();
+
+                const registro = {
+                    titulo: document.getElementById("titulo").value,
+                    descricao: document.getElementById("descricao").value,
+                    ativo: document.getElementById("ativo").checked
+                };
+
+                const metodo = idEdicao ? "PUT" : "POST";
+                const url = idEdicao ? `${API}/${idEdicao}` : API;
+
+                try {
+                    const resposta = await fetch(url, {
+                        method: metodo,
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify(registro)
+                    });
+
+                    if (!resposta.ok) {
+                        const erro = await resposta.json();
+                        throw new Error(erro.detail || "Erro ao salvar.");
+                    }
+
+                    mostrarMensagem("Registro salvo com sucesso!");
+                    cancelarEdicao();
+                    carregarRegistros();
+
+                } catch (erro) {
+                    mostrarMensagem(erro.message, true);
+                }
+            }
+        );
+
+        function editarRegistro(registro) {
+            idEdicao = registro.id;
+
+            document.getElementById("titulo").value = registro.titulo;
+            document.getElementById("descricao").value =
+                registro.descricao || "";
+            document.getElementById("ativo").checked = registro.ativo;
+            document.getElementById("salvar").textContent =
+                "Salvar alterações";
+                document.getElementById("cancelar").style.display = "block";
+
+            window.scrollTo({top: 0, behavior: "smooth"});
+        }
+
+        async function excluirRegistro(id) {
+            if (!confirm("Deseja realmente excluir este registro?")) return;
+
+            try {
+                const resposta = await fetch(`${API}/${id}`, {
+                    method: "DELETE"
+                });
+
+                if (!resposta.ok) {
+                    const erro = await resposta.json();
+                    throw new Error(erro.detail || "Erro ao excluir.");
+                }
+
+                mostrarMensagem("Registro excluído com sucesso!");
+                carregarRegistros();
+
+            } catch (erro) {
+                mostrarMensagem(erro.message, true);
+            }
+        }
+
+function cancelarEdicao() {
+    idEdicao = null;
+
+    document.getElementById("formulario").reset();
+    document.getElementById("salvar").textContent = "Cadastrar registro";
+    document.getElementById("cancelar").style.display = "none";
+}
+
+function mostrarMensagem(texto, erro = false) {
+    const mensagem = document.getElementById("mensagem");
+    mensagem.textContent = texto;
+    mensagem.style.color = erro ? "#b91c1c" : "#166534";
+}
+
+carregarRegistros();
+</script>
+</body>
+</html>
+
+     
