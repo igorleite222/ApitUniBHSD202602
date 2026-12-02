@@ -122,28 +122,24 @@ No dashboard do Grafana, foram trabalhados três indicadores:
 ### Consultas utilizadas no Grafana
 
 **1. Vazão de requisições**
+### Consultas utilizadas no Grafana
+
+**1. Vazão de requisições**
 ```promql
 sum(rate(http_requests_total[5m]))
-sum(rate(http_requests_total{status=~"4xx|5xx"}[5m]))
+```
 
+**2. Taxa de erros HTTP (4xx e 5xx)**
+```promql
+sum(rate(http_requests_total{status=~"4xx|5xx"}[5m]))
+```
+
+**3. Latência média de resposta**
+```promql
 sum(rate(http_request_duration_seconds_sum[5m]))
 /
 sum(rate(http_request_duration_seconds_count[5m]))
-
-
-
-Para executar os serviços de monitoramento, utilizei:
-
-```bash
-docker compose up -d
 ```
-
-Os serviços ficam disponíveis nas seguintes portas:
-
-- API: 8000.
-- Prometheus: 9090.
-- Grafana: 3000.
-
 ## Considerações finais
 
 O desenvolvimento deste projeto foi uma oportunidade de colocar em prática os conteúdos estudados durante a disciplina.
