@@ -119,6 +119,18 @@ No dashboard do Grafana, foram trabalhados três indicadores:
 - **Vazão:** quantidade de requisições processadas.
 - **Taxa de erros:** respostas HTTP com códigos 4xx e 5xx.
 - **Latência média:** tempo de resposta das requisições.
+### Consultas utilizadas no Grafana
+
+**1. Vazão de requisições**
+```promql
+sum(rate(http_requests_total[5m]))
+sum(rate(http_requests_total{status=~"4xx|5xx"}[5m]))
+
+sum(rate(http_request_duration_seconds_sum[5m]))
+/
+sum(rate(http_request_duration_seconds_count[5m]))
+
+
 
 Para executar os serviços de monitoramento, utilizei:
 
